@@ -55,20 +55,30 @@ async function loadIssues(retryCount = 0) {
 
     // Initialize the tab state and render
     currentTab = 'all';
+    
+    // Update counts (with error handling)
     updateCounts();
 
-    // Update tab button styling
-    ['all', 'open', 'closed'].forEach(t => {
-      const btn = document.getElementById(`tab-${t}`);
-      if (btn) {
-        btn.classList.toggle('active', t === 'all');
-      }
-    });
+    // Update tab button styling (with error handling)
+    try {
+      ['all', 'open', 'closed'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        if (btn) {
+          btn.classList.toggle('active', t === 'all');
+        }
+      });
+    } catch (btnErr) {
+      console.error('Error updating tab buttons:', btnErr);
+    }
 
-    // Update info text
-    const infoText = document.getElementById('info-text');
-    if (infoText) {
-      infoText.textContent = 'Showing all issues';
+    // Update info text (with error handling)
+    try {
+      const infoText = document.getElementById('info-text');
+      if (infoText) {
+        infoText.textContent = 'Showing all issues';
+      }
+    } catch (infoErr) {
+      console.error('Error updating info text:', infoErr);
     }
 
     // Render the issues
@@ -78,14 +88,18 @@ async function loadIssues(retryCount = 0) {
       console.error('Error rendering issues:', renderError);
       // Even if rendering fails, the data was loaded successfully
       // Show empty state instead of error message
-      const grid = document.getElementById('issues-grid');
-      if (grid) {
-        grid.innerHTML = `<div class="empty-state">
-          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-          </svg>
-          <p>Unable to display issues at this moment</p>
-        </div>`;
+      try {
+        const grid = document.getElementById('issues-grid');
+        if (grid) {
+          grid.innerHTML = `<div class="empty-state">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <p>Unable to display issues at this moment</p>
+          </div>`;
+        }
+      } catch (fallbackErr) {
+        console.error('Error during fallback rendering:', fallbackErr);
       }
     }
   } catch (e) {
@@ -101,13 +115,28 @@ async function loadIssues(retryCount = 0) {
 }
 
 function updateCounts() {
-  const open = allIssues.filter(i => getStatus(i) === 'open').length;
-  const closed = allIssues.filter(i => getStatus(i) === 'closed').length;
-  document.getElementById('count-all').textContent = allIssues.length;
-  document.getElementById('count-open').textContent = open;
-  document.getElementById('count-closed').textContent = closed;
-  document.getElementById('open-count-badge').textContent = `${open} Open`;
-  document.getElementById('closed-count-badge').textContent = `${closed} Closed`;
+  try {
+    const open = allIssues.filter(i => getStatus(i) === 'open').length;
+    const closed = allIssues.filter(i => getStatus(i) === 'closed').length;
+    
+    // Update with null checks
+    const countAll = document.getElementById('count-all');
+    if (countAll) countAll.textContent = allIssues.length;
+    
+    const countOpen = document.getElementById('count-open');
+    if (countOpen) countOpen.textContent = open;
+    
+    const countClosed = document.getElementById('count-closed');
+    if (countClosed) countClosed.textContent = closed;
+    
+    const openBadge = document.getElementById('open-count-badge');
+    if (openBadge) openBadge.textContent = `${open} Open`;
+    
+    const closedBadge = document.getElementById('closed-count-badge');
+    if (closedBadge) closedBadge.textContent = `${closed} Closed`;
+  } catch (err) {
+    console.error('Error updating counts:', err);
+  }
 }
 
 function getStatus(issue) {
@@ -132,13 +161,23 @@ function getFilteredIssues() {
 
 // ===== TABS =====
 function switchTab(tab) {
-  currentTab = tab;
-  ['all', 'open', 'closed'].forEach(t => {
-    document.getElementById(`tab-${t}`).classList.toggle('active', t === tab);
-  });
-  const map = { all: 'Showing all issues', open: 'Showing open issues', closed: 'Showing closed issues' };
-  document.getElementById('info-text').textContent = map[tab];
-  renderIssues(getFilteredIssues());
+  try {
+    currentTab = tab;
+    ['all', 'open', 'closed'].forEach(t => {
+      const btn = document.getElementById(`tab-${t}`);
+      if (btn) {
+        btn.classList.toggle('active', t === tab);
+      }
+    });
+    const map = { all: 'Showing all issues', open: 'Showing open issues', closed: 'Showing closed issues' };
+    const infoText = document.getElementById('info-text');
+    if (infoText) {
+      infoText.textContent = map[tab];
+    }
+    renderIssues(getFilteredIssues());
+  } catch (err) {
+    console.error('Error switching tab:', err);
+  }
 }
 
 // ===== SEARCH =====
