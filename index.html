@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Issues Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== LOGIN PAGE ===== -->
+  <div id="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-logo-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </div>
+        <div>
+          <div class="login-title">GitHub Issues Tracker</div>
+          <div class="login-subtitle">Track and manage your repository issues<br />in one beautiful dashboard</div>
+        </div>
+      </div>
+
+      <div class="error-msg" id="login-error">Invalid username or password. Please try again.</div>
+
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input class="form-input" type="text" id="username" placeholder="Enter your username" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="form-input" type="password" id="password" placeholder="Enter your password" />
+      </div>
+
+      <button class="btn-signin" onclick="handleLogin()">Sign In</button>
+
+      <div class="demo-credentials">
+        <div class="demo-cred-title">⚡ Demo Credentials</div>
+        <div class="demo-cred-row">Username: <span>admin</span></div>
+        <div class="demo-cred-row">Password: <span>admin123</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN PAGE ===== -->
+  <div id="main-page">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <a class="nav-brand" href="#">
+        <div class="nav-brand-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+          </svg>
+        </div>
+        <div class="nav-brand-text">
+          <div class="nav-brand-name">All issues</div>
+
+        </div>
+      </a>
+
+      <div class="nav-search">
+        <div class="nav-search-wrap">
+          <span class="nav-search-icon">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+          </span>
+          <input class="nav-search-input" type="text" id="search-input" placeholder="Search issues..."
+            onkeydown="if(event.key==='Enter') handleSearch()" />
+        </div>
+        <button class="btn-search" onclick="handleSearch()">Search</button>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- TABS SECTION -->
+      <div class="tabs-section">
+        <div class="tabs-header">
+          <button class="tab-btn active" id="tab-all" onclick="switchTab('all')">
+            All
+          </button>
+          <button class="tab-btn" id="tab-open" onclick="switchTab('open')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 8 12 12 14 14" />
+            </svg>
+            Open
+          </button>
+          <button class="tab-btn" id="tab-closed" onclick="switchTab('closed')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+            Closed
+          </button>
+        </div>
+        <div class="tabs-info-row">
+          <div class="tabs-info-left">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span class="tab-count" id="count-all">0</span>
+            <span id="info-text">Showing all issues</span>
+          </div>
+          <div class="tabs-info-right">
+            <div class="status-badge open">
+              <span class="status-dot open"></span>
+              <span id="open-count-badge">0 Open</span>
+            </div>
+            <div class="status-badge closed">
+              <span class="status-dot closed"></span>
+              <span id="closed-count-badge">0 Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ISSUES GRID -->
+      <div class="issues-grid" id="issues-grid">
+        <div class="loading-wrap" id="loading-spinner">
+          <span class="loading loading-ring loading-xl"></span>
+          <div class="loading-text">Fetching issues...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div style="flex: 1;">
+          <div class="modal-title" id="modal-title">Issue Title</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
+            <span id="modal-status-badge"></span>
+          </div>
+        </div>
+        <button class="modal-close" onclick="closeModalBtn()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom:16px">
+          <div class="modal-labels" id="modal-labels"></div>
+        </div>
+        <div class="modal-section">
+          <div class="modal-section-title">Description</div>
+          <div class="modal-section-content" id="modal-desc">—</div>
+        </div>
+        <div class="modal-grid">
+          <div class="modal-field">
+            <div class="modal-field-label">Author</div>
+            <div class="modal-field-value" id="modal-author">—</div>
+          </div>
+          <div class="modal-field">
+            <div class="modal-field-label">Priority</div>
+            <div class="modal-field-value" id="modal-priority">—</div>
+          </div>
+          <div class="modal-field">
+            <div class="modal-field-label">Created At</div>
+            <div class="modal-field-value" id="modal-created">—</div>
+          </div>
+          <div class="modal-field">
+            <div class="modal-field-label">Updated At</div>
+            <div class="modal-field-value" id="modal-updated">—</div>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;justify-content:flex-end;gap:12px">
+          <button class="btn-modal-close" onclick="closeModalBtn()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assignment-5.js"></script>
+</body>
+
+</html>
